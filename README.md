@@ -386,15 +386,33 @@ Repositorio publicado: **https://github.com/guiasbasicasrd-pixel/SAGagente** (ra
 WinUtil es un único script; ElvisLab usa módulos y `config.json`. Para tener el mismo flujo de un solo
 comando se usa un **bootstrap**: descarga un ZIP, lo instala en `%LOCALAPPDATA%\ElvisLab` y ejecuta la app.
 
-### Uso directo (release oficial)
+### Uso directo (en vivo, sin instalar)
 
-El bootstrap descarga el asset `ElvisLab.zip` del último release publicado y verifica su integridad
-contra el SHA256 fijado en `web\Install-ElvisLab.ps1` (control RS-03) antes de extraerlo.
+El bootstrap descarga el asset `ElvisLab.zip` del último release publicado, verifica su integridad
+contra el SHA256 fijado en `web\Install-ElvisLab.ps1` (control RS-03), lo extrae en `%TEMP%` y ejecuta
+la app desde ahí. **No instala el programa en el equipo**: al cerrar la ventana de ElvisLab se borran
+los archivos temporales (la carpeta `ElvisLab-stage-*` de `%TEMP%`).
 
-**GUI:**
+Los únicos datos que quedan en `%LOCALAPPDATA%\ElvisLab` son los del usuario (registro para deshacer
+tweaks, copia de personalización, inventario y logs), necesarios para poder revertir cambios.
+
+**GUI (en vivo):**
 ```powershell
 irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1 | iex
 ```
+
+Deja abierta la ventana de PowerShell mientras usas ElvisLab: es la que espera a que cierres la app y
+elimina los archivos temporales. Si cancelas con `Ctrl+C`, puede quedar la carpeta temporal en `%TEMP%`
+(el bootstrap limpia los restos de más de 24 horas en la siguiente ejecución).
+
+**Modo instalado (opcional):** añade `-Persist` para guardar la app en `%LOCALAPPDATA%\ElvisLab\app-*`
+y conservar tu configuración entre ejecuciones:
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1))) -Persist
+```
+
+Quien prefiera no usar el bootstrap puede descargar `ElvisLab.zip` o `ElvisLab-portable.zip` directamente
+desde la página de releases del repositorio.
 
 **Headless / con argumentos** (mismo patrón que WinUtil con `-Config -Run`):
 ```powershell
@@ -464,11 +482,15 @@ $env:ELVISLAB_PACKAGE_SHA256 = 'ABC123...'
 ### Qué hace el bootstrap
 
 - Descarga el ZIP del release oficial (o de la URL/ruta indicada) y verifica su SHA256 antes de extraer.
-- Crea una versión en `%LOCALAPPDATA%\ElvisLab\app-<fecha>-<id>`.
-- Conserva tu configuración en `%LOCALAPPDATA%\ElvisLab\config.json`.
+- **En vivo (por defecto):** extrae en `%TEMP%\ElvisLab-stage-*`, ejecuta la app desde ahí, espera a que
+  se cierre y borra la carpeta temporal. No copia el programa a `%LOCALAPPDATA%` ni crea
+  `%LOCALAPPDATA%\ElvisLab\config.json`.
+- **Con `-Persist`:** copia la app a `%LOCALAPPDATA%\ElvisLab\app-<fecha>-<id>`, conserva la configuración
+  existente en `%LOCALAPPDATA%\ElvisLab\config.json` y mantiene solo la versión actual y la anterior.
+- Los datos del usuario (deshacer tweaks, personalización, inventario y logs) viven siempre en
+  `%LOCALAPPDATA%\ElvisLab`.
 - Desbloquea los archivos descargados.
 - Ejecuta la app en modo GUI o Headless.
-- Mantiene la versión actual y la anterior; elimina las más antiguas.
 - Si detecta argumentos de operación (`-Install`, `-Tweaks`, etc.) sin `-Headless`, activa Headless automáticamente.
 
 ### Parámetros del bootstrap
@@ -479,8 +501,9 @@ $env:ELVISLAB_PACKAGE_SHA256 = 'ABC123...'
 | `-PackageSha256` | SHA256 esperado del paquete remoto (o variable `ELVISLAB_PACKAGE_SHA256`). El release oficial ya lleva el hash fijado en el script. |
 | `-AllowUnverifiedPackage` | Acepta un paquete remoto sin hash (solo si confías en el origen). |
 | `-AllowMasterFallback` | Si falla la descarga del release, usa el ZIP de la rama `main`. |
-| `-DataDir` | Carpeta de datos. Por defecto `%LOCALAPPDATA%\ElvisLab`. |
-| `-ResetConfig` | Reemplaza la config central por la del paquete. |
+| `-Persist` | Modo instalado: guarda la app en `%LOCALAPPDATA%\ElvisLab\app-*` en vez de ejecutarla en vivo. |
+| `-DataDir` | Carpeta de datos del usuario. Por defecto `%LOCALAPPDATA%\ElvisLab`. |
+| `-ResetConfig` | Reemplaza la config central por la del paquete (solo con `-Persist`). |
 | `-Headless` | Ejecuta sin interfaz. |
 | `-Install`, `-Tweaks`, `-NoTweaks` | Selección de programas/tweaks. |
 | `-Backend` | `direct` o `winget`. |
@@ -505,9 +528,11 @@ $env:ELVISLAB_PACKAGE_SHA256 = 'ABC123...'
 - La rama `main` cambia con cada push. Para producción, usa el release oficial (el bootstrap verifica su SHA256 fijado en el script).
 - El repositorio debe ser público para que raw, archive y release funcionen sin autenticación.
 - La GUI y las instalaciones requieren Administrador; en sesiones remotas usa una sesión elevada o una tarea programada.
-- Cierra la app antes de actualizar; si un archivo está en uso, la actualización puede fallar.
-- Al actualizar se conserva la config central. Si quieres los valores nuevos del paquete, usa `-ResetConfig`
-  (perderás tus programas personalizados) o edita `%LOCALAPPDATA%\ElvisLab\config.json`.
+- En modo en vivo, la ventana de PowerShell debe permanecer abierta hasta cerrar ElvisLab para que se
+  borren los archivos temporales.
+- En modo `-Persist`, cierra la app antes de actualizar; si un archivo está en uso, la actualización puede fallar.
+- En modo `-Persist`, al actualizar se conserva la config central. Si quieres los valores nuevos del paquete,
+  usa `-ResetConfig` (perderás tus programas personalizados) o edita `%LOCALAPPDATA%\ElvisLab\config.json`.
 
 ---
 
