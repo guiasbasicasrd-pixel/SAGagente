@@ -7,6 +7,13 @@ Todas las fechas usan el formato `AAAA-MM-DD`.
 Auditoría completa de las seis especificaciones. Cierra los controles P0 y P1
 que estaban pendientes.
 
+### Fixed
+
+- Los paquetes `ElvisLab.zip` y `ElvisLab-portable.zip` ahora incluyen `top100-dev.json`, `LICENSE` y `NOTICE.md`. Antes faltaba el listado y la ventana **Dev 100** mostraba "No se encontro el listado de desarrolladores".
+- El bootstrap se ejecuta en vivo por defecto (carpeta temporal en `%TEMP%`, se borra al cerrar la app); con `-Persist` se instala en `%LOCALAPPDATA%\ElvisLab\app-*`.
+- El bootstrap verifica el SHA256 del release oficial contra el hash fijado en el script (RS-03).
+- CI: el shell de la matriz se aplica con `defaults.run.shell` (GitHub rechazaba `matrix` en el `shell:` de cada paso).
+
 ### Security
 
 - **RS-04:** la interfaz ya no se eleva entera. Solo se elevan los trabajos (`Start-ElvisJob` con `-Verb RunAs`) y las acciones de sistema, que se validan contra una allowlist (`network-reset`, `scan-corruption`, `power-ultimate-on/off`, `temp-clean`, `dns-set` con proveedor permitido).

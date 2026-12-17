@@ -39,9 +39,20 @@ function New-ElvisLabZip {
     }
 }
 
+# Archivos de datos que la app necesita junto al script/ejecutable:
+# top100-dev.json lo referencia config.json (devCatalog) y sin el falla "Dev 100".
+$dataItems = @('top100-dev.json', 'LICENSE', 'NOTICE.md')
+foreach ($required in @('top100-dev.json')) {
+    if (-not (Test-Path -LiteralPath (Join-Path $root $required))) {
+        throw "No se encontro $required (config.json lo referencia como devCatalog)."
+    }
+}
+
 $sourceZip = Join-Path $OutputDir 'ElvisLab.zip'
 $sourceItems = @('ElvisLab.ps1', 'config.json', 'modules')
-if (Test-Path -LiteralPath (Join-Path $root 'Resources')) { $sourceItems += 'Resources' }
+foreach ($item in @('Resources') + $dataItems) {
+    if (Test-Path -LiteralPath (Join-Path $root $item)) { $sourceItems += $item }
+}
 New-ElvisLabZip -Destination $sourceZip -Items $sourceItems
 Write-Host "OK: $sourceZip" -ForegroundColor Green
 
@@ -50,7 +61,9 @@ $exeConfigPath = Join-Path $root 'ElvisLab.exe.config'
 if ((Test-Path -LiteralPath $exePath) -and (Test-Path -LiteralPath $exeConfigPath)) {
     $portableZip = Join-Path $OutputDir 'ElvisLab-portable.zip'
     $portableItems = @('ElvisLab.exe', 'ElvisLab.exe.config', 'config.json')
-    if (Test-Path -LiteralPath (Join-Path $root 'Resources')) { $portableItems += 'Resources' }
+    foreach ($item in @('Resources') + $dataItems) {
+        if (Test-Path -LiteralPath (Join-Path $root $item)) { $portableItems += $item }
+    }
     New-ElvisLabZip -Destination $portableZip -Items $portableItems
     Write-Host "OK: $portableZip" -ForegroundColor Green
 }

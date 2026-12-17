@@ -53,7 +53,7 @@ $ErrorActionPreference = 'Stop'
 # RS-03: release oficial y SHA256 del asset ElvisLab.zip que publica ese release.
 # Al publicar un release nuevo hay que actualizar $pinnedReleaseSha256 (ver README).
 $pinnedReleaseUrl = 'https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip'
-$pinnedReleaseSha256 = '15F0C14E5D18BB762734B3367551B374A02870CBD12372E5F347FB6F7B2B4063'
+$pinnedReleaseSha256 = '4A5477B90C3637A93FE049FF6EE39B9A19D0591A56B75E4DF52C90A53DFCAC50'
 if (-not $PackageUrl) {
     $PackageUrl = if ($env:ELVISLAB_PACKAGE_URL) { $env:ELVISLAB_PACKAGE_URL } else { $pinnedReleaseUrl }
 }
