@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guiasbasicasrd-pixel/SAGagente/config.schema.json",
+  "title": "ElvisLab config.json",
+  "description": "Contrato de configuracion de ElvisLab. Ver spec.md.",
+  "type": "object",
+  "required": [ "files", "tweaks" ],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "appName": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+){1,3}$" },
+    "logDirectory": { "type": "string" },
+    "allowUncPaths": { "type": "boolean", "default": false },
+    "devCatalog": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "file": { "type": "string", "minLength": 1 }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "sign": { "type": "boolean", "default": true },
+        "trustSelfSigned": { "type": "boolean", "default": false },
+        "certificateThumbprint": { "type": "string" },
+        "pfxPath": { "type": "string" },
+        "pfxPassword": { "type": "string", "description": "Obsoleto: usar la variable ELVISLAB_PFX_PASSWORD." },
+        "timestampServer": { "type": "string" }
+      }
+    },
+    "uninstall": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "scopeDefault": { "enum": [ "catalog", "all" ] },
+        "protectPatterns": { "type": "array", "items": { "type": "string" } },
+        "allowInteractiveFallback": { "type": "boolean", "default": false },
+        "allowHiveUser": { "type": "boolean", "default": false },
+        "createRestorePoint": { "enum": [ "auto", "always", "never" ] }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [ "source", "destination" ],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string" },
+          "wingetId": { "type": "string", "pattern": "^[A-Za-z0-9._+-]+$" },
+          "category": { "type": "string" },
+          "badgeText": { "type": "string", "maxLength": 4 },
+          "badgeColor": { "type": "string", "pattern": "^$|^#[0-9A-Fa-f]{6}$" },
+          "icon": { "type": "string" },
+          "source": { "type": "string", "pattern": "^https://" },
+          "destination": { "type": "string", "pattern": "^[^\\\\/]+$" },
+          "sha256": { "type": "string", "pattern": "^$|^[A-Fa-f0-9]{64}$" },
+          "publisher": { "type": "string" },
+          "allowUnverified": { "type": "boolean", "default": false },
+          "wingetOnly": { "type": "boolean", "default": false },
+          "installArgs": { "type": "string" },
+          "installTimeoutSec": { "type": "integer", "minimum": 30, "default": 900 },
+          "downloadTimeoutSec": { "type": "integer", "minimum": 30, "default": 600 },
+          "successExitCodes": { "type": "array", "items": { "type": "integer" } },
+          "installedPath": { "type": "string" },
+          "alternatePaths": { "type": "array", "items": { "type": "string" } },
+          "uninstall": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "matchNames": { "type": "array", "items": { "type": "string" } },
+              "matchPublisher": { "type": "string" }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "allowUnverified": { "const": true } }, "required": [ "allowUnverified" ] },
+            "then": { "properties": { "wingetOnly": { "const": true } }, "required": [ "wingetOnly" ] }
+          }
+        ]
+      }
+    },
+    "shortcuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "fileName": { "type": "string" },
+          "location": { "type": "string" },
+          "fileId": { "type": "string" },
+          "target": { "type": "string" },
+          "arguments": { "type": "string" },
+          "description": { "type": "string" },
+          "icon": { "type": "string" }
+        },
+        "anyOf": [
+          { "required": [ "fileId" ] },
+          { "required": [ "target" ] }
+        ]
+      }
+    },
+    "tweaks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "type" ],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string" },
+          "type": { "enum": [ "registry", "restorepoint", "service", "hibernation" ] },
+          "category": { "type": "string" },
+          "enabled": { "type": "boolean", "default": true },
+          "description": { "type": "string" },
+          "refresh": { "enum": [ "none", "shell", "explorer" ] },
+          "path": { "type": "string" },
+          "valueName": { "type": "string" },
+          "kind": { "enum": [ "DWord", "QWord", "String", "ExpandString", "MultiString", "Binary", "None" ] },
+          "undo": { "type": "object" },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [ "valueName" ],
+              "additionalProperties": true,
+              "properties": {
+                "path": { "type": "string" },
+                "valueName": { "type": "string" },
+                "kind": { "enum": [ "DWord", "QWord", "String", "ExpandString", "MultiString", "Binary", "None" ] },
+                "optional": { "type": "boolean" },
+                "undo": { "type": "object" }
+              }
+            }
+          },
+          "serviceName": { "type": "string" },
+          "startupType": { "enum": [ "Automatic", "Manual", "Disabled" ] },
+          "stopService": { "type": "boolean" },
+          "undoStartupType": { "enum": [ "Automatic", "Manual", "Disabled" ] },
+          "undoStartService": { "type": "boolean" },
+          "action": { "enum": [ "enable", "disable" ] }
+        }
+      }
+    },
+    "personalization": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "backupFile": { "type": "string" },
+        "createRestorePoint": { "type": "boolean" },
+        "restartExplorer": { "enum": [ "ask", "always", "never" ] },
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id" ],
+            "additionalProperties": true,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+              "name": { "type": "string" },
+              "values": { "type": "array" },
+              "includeTweaks": { "type": "array", "items": { "type": "string" } },
+              "wallpaper": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [ "id" ],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "personalization": { "type": "string" },
+          "tweaks": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

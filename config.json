@@ -1,0 +1,1038 @@
+{
+  "appName": "ElvisLab",
+  "version": "1.9.0",
+  "logDirectory": "%LOCALAPPDATA%\\ElvisLab\\logs",
+  "devCatalog": {
+    "enabled": true,
+    "file": "top100-dev.json"
+  },
+  "build": {
+    "sign": true,
+    "trustSelfSigned": false,
+    "certificateThumbprint": "",
+    "pfxPath": "",
+    "timestampServer": ""
+  },
+  "uninstall": {
+    "scopeDefault": "catalog",
+    "protectPatterns": [
+      "Microsoft Visual C++*",
+      "Microsoft .NET*",
+      "Microsoft Edge*",
+      "Microsoft Windows*",
+      "Windows *"
+    ],
+    "allowInteractiveFallback": false,
+    "createRestorePoint": "auto"
+  },
+  "personalization": {
+    "backupFile": "%LOCALAPPDATA%\\ElvisLab\\personalization.json",
+    "createRestorePoint": true,
+    "restartExplorer": "ask",
+    "modes": [
+      {
+        "id": "minimal",
+        "name": "Mínimo",
+        "subtitle": "Todo desactivado",
+        "description": "Máximo rendimiento: sin animaciones, sin transparencia y sin adornos.",
+        "highlights": [
+          "Tema oscuro plano y sin transparencia",
+          "Sin animaciones ni transición de ventanas",
+          "Al mover ventanas solo se ve el contorno",
+          "Sin sombras, Aero Peek ni miniaturas",
+          "Barra a la izquierda, sin widgets ni chat",
+          "Ratón sin aceleración y fondo negro"
+        ],
+        "includeTweaks": [ "darktheme" ],
+        "wallpaper": { "mode": "solid", "color": "0 0 0" },
+        "values": [
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "valueName": "VisualFXSetting", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "UserPreferencesMask", "value": "90 12 03 80 10 00 00 00", "kind": "Binary" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "DragFullWindows", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "MenuShowDelay", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothing", "value": "2", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothingType", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "valueName": "MinAnimate", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAnimations", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewAlphaSelect", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewShadow", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "EnableAeroPeek", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "AlwaysHibernateThumbnails", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "EnableTransparency", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAl", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarDa", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarMn", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowTaskViewButton", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "valueName": "SearchboxTaskbarMode", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "HideFileExt", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "Hidden", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseSpeed", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold1", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold2", "value": "0", "kind": "String" }
+        ]
+      },
+      {
+        "id": "ultraminimal",
+        "name": "Ultra mínimo (4 GB)",
+        "subtitle": "Equipos de bajos recursos",
+        "description": "Pensado para 4 GB de RAM, gráficos integrados y disco mecánico: efectos al mínimo, barra compacta sin búsqueda ni widgets y sin sugerencias.",
+        "highlights": [
+          "Efectos visuales al mínimo y sin transparencia",
+          "Barra compacta: iconos pequeños y sin caja de búsqueda",
+          "Sin widgets, chat ni Task View",
+          "Sin miniaturas ni caché de miniaturas",
+          "Inicio sin recomendaciones",
+          "Fondo negro y ratón sin aceleración"
+        ],
+        "includeTweaks": [ "darktheme" ],
+        "wallpaper": { "mode": "solid", "color": "0 0 0" },
+        "values": [
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "valueName": "VisualFXSetting", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "UserPreferencesMask", "value": "90 12 03 80 10 00 00 00", "kind": "Binary" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "DragFullWindows", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "MenuShowDelay", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothing", "value": "2", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothingType", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "valueName": "MinAnimate", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAnimations", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewAlphaSelect", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewShadow", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "EnableAeroPeek", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "AlwaysHibernateThumbnails", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "EnableTransparency", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAl", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarDa", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarMn", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowTaskViewButton", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "valueName": "SearchboxTaskbarMode", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarSmallIcons", "value": 1, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarSi", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseSpeed", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold1", "value": "0", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold2", "value": "0", "kind": "String" }
+        ]
+      },
+      {
+        "id": "balanced",
+        "name": "Equilibrado",
+        "subtitle": "Predeterminados de Windows 11",
+        "description": "Efectos y barra como Windows 11 recién instalado. Conserva tu fondo y tu tema.",
+        "highlights": [
+          "Perfil de efectos: Windows decide",
+          "Animaciones y arrastre con contenido",
+          "Sombras y Aero Peek activos, sin miniaturas",
+          "Barra centrada con widgets y búsqueda",
+          "No cambia el tema ni el fondo actual"
+        ],
+        "includeTweaks": [],
+        "values": [
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "valueName": "VisualFXSetting", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "UserPreferencesMask", "value": "9E 1E 07 80 12 00 00 00", "kind": "Binary" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "DragFullWindows", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "MenuShowDelay", "value": "400", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothing", "value": "2", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothingType", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "valueName": "MinAnimate", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAnimations", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewAlphaSelect", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewShadow", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "EnableAeroPeek", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "AlwaysHibernateThumbnails", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "EnableTransparency", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "ColorPrevalence", "value": 0, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAl", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarDa", "value": 1, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarMn", "value": 0, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowTaskViewButton", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "valueName": "SearchboxTaskbarMode", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "HideFileExt", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "Hidden", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseSpeed", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold1", "value": "6", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold2", "value": "10", "kind": "String" }
+        ]
+      },
+      {
+        "id": "visual",
+        "name": "Visual",
+        "subtitle": "Todo activado",
+        "description": "El aspecto más completo: todos los efectos, acento en la barra y widgets.",
+        "highlights": [
+          "Perfil de efectos: mejor aspecto",
+          "Animaciones, sombras y miniaturas activas",
+          "Arrastre con contenido y Aero Peek",
+          "Acento de color en barra y bordes",
+          "Barra centrada con widgets, chat y búsqueda"
+        ],
+        "includeTweaks": [],
+        "values": [
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "valueName": "VisualFXSetting", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "UserPreferencesMask", "value": "9E 3E 07 80 12 00 00 00", "kind": "Binary" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "DragFullWindows", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "MenuShowDelay", "value": "400", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothing", "value": "2", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Desktop", "valueName": "FontSmoothingType", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "valueName": "MinAnimate", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAnimations", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewAlphaSelect", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ListviewShadow", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "EnableAeroPeek", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "AlwaysHibernateThumbnails", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "valueName": "ColorPrevalence", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "EnableTransparency", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "ColorPrevalence", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarAl", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarDa", "value": 1, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "TaskbarMn", "value": 1, "kind": "DWord", "optional": true },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowTaskViewButton", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "valueName": "SearchboxTaskbarMode", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "HideFileExt", "value": 1, "kind": "DWord" },
+          { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "Hidden", "value": 2, "kind": "DWord" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseSpeed", "value": "1", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold1", "value": "6", "kind": "String" },
+          { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold2", "value": "10", "kind": "String" }
+        ]
+      }
+    ]
+  },
+  "profiles": [
+    {
+        "id": "lowend",
+        "name": "Equipo de 4 GB",
+        "description": "Perfil seguro para equipos con 4 GB de RAM, graficos integrados y disco mecanico: aplica el modo Ultra minimo y desactiva sugerencias, widgets, Game Bar y Edge en segundo plano. No toca servicios ni funciones del sistema.",
+        "personalization": "ultraminimal",
+        "tweaks": [
+          "restorepoint",
+          "telemetry",
+          "activityhistory",
+          "consumerfeatures",
+          "deliveryoptimization",
+          "widgets",
+          "backgroundapps",
+          "bingsearch",
+          "gamebar",
+          "tips",
+          "startrecommendations",
+          "copilot",
+          "edgeboost",
+          "thumbnails",
+          "storagesense"
+        ]
+      }
+    ],
+  "files": [
+    {
+      "id": "python",
+      "name": "Python 3.14.10",
+      "wingetId": "Python.Python.3.14",
+      "category": "Desarrollo",
+      "badgeText": "Py",
+      "badgeColor": "#3776AB",
+      "icon": "",
+      "source": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+      "destination": "python-3.14.10-amd64.exe",
+      "sha256": "92480239264744FE0386A1BD8275786FEFA126E3129E56A68E22B52C73329965",
+      "publisher": "Python Software Foundation",
+      "installArgs": "/quiet InstallAllUsers=1 PrependPath=1 Include_test=0",
+      "installTimeoutSec": 900,
+      "successExitCodes": [ 0, 3010, 1641 ],
+      "installedPath": "%ProgramFiles%\\Python314\\python.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\Python\\Python314\\python.exe"
+      ],
+      "uninstall": {
+        "matchNames": [ "^Python 3\\." ],
+        "matchPublisher": "Python Software Foundation"
+      }
+    },
+    {
+      "id": "notepadpp",
+      "name": "Notepad++",
+      "wingetId": "Notepad++.Notepad++",
+      "category": "Desarrollo",
+      "badgeText": "N++",
+      "badgeColor": "#3E9A2E",
+      "icon": "",
+      "source": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+      "destination": "npp.8.9.9.1.Installer.x64.exe",
+      "sha256": "CE3267F5C4E7E42F847E00F4B20234DA6150647203033CDDE34A69593EFC3152",
+      "publisher": "NOTEPAD++",
+      "installArgs": "/S",
+      "installTimeoutSec": 300,
+      "successExitCodes": [ 0 ],
+      "installedPath": "%ProgramFiles%\\Notepad++\\notepad++.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\Notepad++\\notepad++.exe"
+      ]
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "wingetId": "7zip.7zip",
+      "category": "Utilidades",
+      "badgeText": "7z",
+      "badgeColor": "#1E88E5",
+      "icon": "",
+      "source": "https://www.7-zip.org/a/7z2606-x64.exe",
+      "destination": "7z2606-x64.exe",
+      "sha256": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+      "publisher": "",
+      "installArgs": "/S",
+      "installTimeoutSec": 300,
+      "successExitCodes": [ 0 ],
+      "installedPath": "%ProgramFiles%\\7-Zip\\7zFM.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\7-Zip\\7zFM.exe"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "wingetId": "Git.Git",
+      "category": "Desarrollo",
+      "badgeText": "Git",
+      "badgeColor": "#F05033",
+      "icon": "",
+      "source": "https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.4/Git-2.56.0.4-64-bit.exe",
+      "destination": "Git-2.56.0.4-64-bit.exe",
+      "sha256": "4961A4A8CC778D8B6E00A5819E5FE4D078B754555AFF7AEDC2D77A5D74C2DE80",
+      "publisher": "Johannes Schindelin",
+      "installArgs": "/VERYSILENT /NORESTART /NOCANCEL /SP- /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS /COMPONENTS=\"icons,ext\\reg\\shellhere,assoc,assoc_sh\"",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "%ProgramFiles%\\Git\\git-bash.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\Git\\git-bash.exe"
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC",
+      "wingetId": "VideoLAN.VLC",
+      "category": "Multimedia",
+      "badgeText": "VLC",
+      "badgeColor": "#FF7A00",
+      "icon": "",
+      "source": "https://get.videolan.org/vlc/3.0.19/win64/vlc-3.0.19-win64.exe",
+      "destination": "vlc-3.0.19-win64.exe",
+      "sha256": "409E0CB6F80C840AEFA6F7F48D168B3CCE63EB1BB1A67B44929F6D6DD1BC8FE5",
+      "publisher": "VideoLAN",
+      "installArgs": "/L=1033 /S",
+      "installTimeoutSec": 300,
+      "successExitCodes": [ 0 ],
+      "installedPath": "%ProgramFiles%\\VideoLAN\\VLC\\vlc.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\VideoLAN\\VLC\\vlc.exe"
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "wingetId": "Microsoft.VisualStudioCode",
+      "category": "Desarrollo",
+      "badgeText": "VS",
+      "badgeColor": "#007ACC",
+      "icon": "",
+      "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/a717861c07586a53d83b80d742cd3f59b20a6273/VSCodeSetup-x64-1.145.0.exe",
+      "destination": "VSCodeSetup-x64-1.145.0.exe",
+      "sha256": "BC37736CE0BF999EBB995F348B52F4AC49CCAF370B1077CCB9AEC7873B05DCCB",
+      "publisher": "",
+      "installArgs": "/VERYSILENT /NORESTART /MERGETASKS=!runcode",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "%ProgramFiles%\\Microsoft VS Code\\Code.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Programs\\Microsoft VS Code\\Code.exe"
+      ],
+      "uninstall": {
+        "matchNames": [ "Visual Studio Code" ],
+        "matchPublisher": "Microsoft"
+      }
+    },
+    {
+      "id": "winget",
+      "name": "Winget (App Installer)",
+      "wingetId": "Microsoft.AppInstaller",
+      "category": "Utilidades",
+      "badgeText": "Wg",
+      "badgeColor": "#0078D4",
+      "icon": "",
+      "source": "https://github.com/microsoft/winget-cli/releases/latest/download/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+      "destination": "Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle",
+      "sha256": "",
+      "publisher": "",
+      "allowUnverified": true,
+      "wingetOnly": true,
+      "installArgs": "",
+      "installTimeoutSec": 300,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "",
+      "alternatePaths": []
+    },
+    {
+      "id": "naps2",
+      "name": "NAPS2",
+      "wingetId": "Cyanfish.NAPS2",
+      "category": "Utilidades",
+      "badgeText": "N2",
+      "badgeColor": "#5C6BC0",
+      "icon": "Resources\\DevIcons\\naps2.png",
+      "source": "https://github.com/cyanfish/naps2/releases/download/v8.6.0/naps2-8.6.0-win-x64.exe",
+      "destination": "naps2-8.6.0-win-x64.exe",
+      "sha256": "684E26D2145BCEAB5199971B8620DD715CBEB824ECDC080FE122912B1486DA22",
+      "publisher": "NAPS2 Software",
+      "installArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "%ProgramFiles%\\NAPS2\\NAPS2.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Microsoft\\WindowsApps\\NAPS2_Alias.exe"
+      ],
+      "uninstall": {
+        "matchNames": [ "^NAPS2" ],
+        "matchPublisher": "NAPS2 Software"
+      }
+    },
+    {
+      "id": "etcher",
+      "name": "balenaEtcher",
+      "wingetId": "Balena.Etcher",
+      "category": "Utilidades",
+      "badgeText": "Et",
+      "badgeColor": "#00A5A5",
+      "icon": "Resources\\DevIcons\\etcher.png",
+      "source": "https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9.Setup.exe",
+      "destination": "balenaEtcher-2.1.9.Setup.exe",
+      "sha256": "3FA63EA453E75C0338F8F1444B511F38DECDD002E17922A910AEC5E29B85B751",
+      "publisher": "Balena Ltd",
+      "installArgs": "--silent",
+      "installTimeoutSec": 900,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "%LocalAppData%\\balena_etcher\\balenaEtcher.exe",
+      "alternatePaths": [
+        "%ProgramFiles%\\balena_etcher\\balenaEtcher.exe"
+      ],
+      "uninstall": {
+        "matchNames": [ "^balenaEtcher" ],
+        "matchPublisher": "Balena"
+      }
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "wingetId": "Brave.Brave",
+      "category": "Navegadores",
+      "badgeText": "Br",
+      "badgeColor": "#FB542B",
+      "icon": "",
+      "source": "https://github.com/brave/brave-browser/releases/download/v1.99.55/BraveBrowserStandaloneSetup.exe",
+      "destination": "BraveBrowserStandaloneSetup.exe",
+      "sha256": "65258D3353A4EBE9667C022D45D01C5F533BF8977DF0C236099F44C9438FFD7F",
+      "publisher": "Brave Software, Inc.",
+      "installArgs": "/silent /install",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010 ],
+      "installedPath": "%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"
+      ]
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "wingetId": "Google.Chrome",
+      "category": "Navegadores",
+      "badgeText": "Ch",
+      "badgeColor": "#4285F4",
+      "icon": "",
+      "source": "https://dl.google.com/chrome/install/GoogleChromeStandaloneEnterprise64.msi",
+      "destination": "GoogleChromeStandaloneEnterprise64.msi",
+      "sha256": "",
+      "publisher": "Google LLC",
+      "installArgs": "/quiet /norestart",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010, 1641 ],
+      "installedPath": "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+      "alternatePaths": [
+        "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "wingetId": "Microsoft.Edge",
+      "category": "Navegadores",
+      "badgeText": "Ed",
+      "badgeColor": "#0078D4",
+      "icon": "",
+      "source": "https://go.microsoft.com/fwlink/?linkid=2093437",
+      "destination": "MicrosoftEdgeEnterpriseX64.msi",
+      "sha256": "",
+      "publisher": "Microsoft Corporation",
+      "installArgs": "/quiet /norestart",
+      "installTimeoutSec": 600,
+      "successExitCodes": [ 0, 3010, 1641 ],
+      "installedPath": "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe",
+      "alternatePaths": [
+        "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Python 3.14.10",
+      "fileName": "Python 3.14.10.lnk",
+      "location": "Desktop",
+      "fileId": "python",
+      "description": "Python 3.14.10"
+    },
+    {
+      "name": "Notepad++",
+      "fileName": "Notepad++.lnk",
+      "location": "Desktop",
+      "fileId": "notepadpp",
+      "description": "Notepad++"
+    },
+    {
+      "name": "7-Zip",
+      "fileName": "7-Zip.lnk",
+      "location": "Desktop",
+      "fileId": "7zip",
+      "description": "7-Zip File Manager"
+    },
+    {
+      "name": "Git Bash",
+      "fileName": "Git Bash.lnk",
+      "location": "Desktop",
+      "fileId": "git",
+      "description": "Git Bash"
+    },
+    {
+      "name": "VLC",
+      "fileName": "VLC.lnk",
+      "location": "Desktop",
+      "fileId": "vlc",
+      "description": "VLC media player"
+    },
+    {
+      "name": "Visual Studio Code",
+      "fileName": "Visual Studio Code.lnk",
+      "location": "Desktop",
+      "fileId": "vscode",
+      "description": "Visual Studio Code"
+    },
+    {
+      "name": "Brave",
+      "fileName": "Brave.lnk",
+      "location": "Desktop",
+      "fileId": "brave",
+      "description": "Brave Browser"
+    },
+    {
+      "name": "Google Chrome",
+      "fileName": "Google Chrome.lnk",
+      "location": "Desktop",
+      "fileId": "chrome",
+      "description": "Google Chrome"
+    },
+    {
+      "name": "Microsoft Edge",
+      "fileName": "Microsoft Edge.lnk",
+      "location": "Desktop",
+      "fileId": "edge",
+      "description": "Microsoft Edge"
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "restorepoint",
+      "name": "Crear punto de restauracion antes de cambios",
+      "type": "restorepoint",
+      "category": "Esenciales",
+      "enabled": true,
+      "description": "Crea un punto de restauracion del sistema antes de instalar."
+    },
+    {
+      "id": "telemetry",
+      "name": "Telemetria de Windows - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": true,
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+      "valueName": "AllowTelemetry",
+      "value": 0,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Establece AllowTelemetry=0 en la politica de recopilacion de datos."
+    },
+    {
+      "id": "activityhistory",
+      "name": "Historial de actividad - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "values": [
+        { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valueName": "EnableActivityFeed", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valueName": "PublishUserActivities", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "valueName": "UploadUserActivities", "value": 0, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Desactiva el historial de actividad y la sincronizacion de actividades."
+    },
+    {
+      "id": "location",
+      "name": "Ubicacion - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+      "valueName": "DisableLocation",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Desactiva el acceso a la ubicacion mediante politica de equipo."
+    },
+    {
+      "id": "consumerfeatures",
+      "name": "Caracteristicas de consumidor - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+      "valueName": "DisableWindowsConsumerFeatures",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Evita sugerencias y contenido promocional de Microsoft en Windows."
+    },
+    {
+      "id": "deliveryoptimization",
+      "name": "Optimizacion de entrega - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+      "valueName": "DODownloadMode",
+      "value": 0,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Limita la optimizacion de entrega a descargas HTTP."
+    },
+    {
+      "id": "widgets",
+      "name": "Widgets - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "values": [
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "valueName": "DisableWidgetsBoard",
+          "value": 1,
+          "kind": "DWord",
+          "undo": { "action": "remove" }
+        },
+        {
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "valueName": "AllowNewsAndInterests",
+          "value": 0,
+          "kind": "DWord",
+          "optional": true,
+          "undo": { "action": "remove" }
+        }
+      ],
+      "description": "Desactiva el panel de widgets. Usa DisableWidgetsBoard; el valor heredado AllowNewsAndInterests se omite si UCPD lo bloquea (Windows 11 25H2 o posterior)."
+    },
+    {
+      "id": "backgroundapps",
+      "name": "Aplicaciones en segundo plano - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+      "valueName": "GlobalUserDisabled",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 0, "kind": "DWord" },
+      "description": "Impide que las aplicaciones de la Tienda se ejecuten en segundo plano."
+    },
+    {
+      "id": "bingsearch",
+      "name": "Busqueda web en Inicio - Desactivar",
+      "type": "registry",
+      "category": "Esenciales",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+      "valueName": "BingSearchEnabled",
+      "value": 0,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 1, "kind": "DWord" },
+      "description": "Elimina los resultados web de Bing del menu Inicio."
+    },
+    {
+      "id": "darktheme",
+      "name": "Tema oscuro - Activar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "refresh": "explorer",
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "AppsUseLightTheme", "value": 0, "kind": "DWord", "undo": { "action": "set", "value": 1, "kind": "DWord" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "valueName": "SystemUsesLightTheme", "value": 0, "kind": "DWord", "undo": { "action": "set", "value": 1, "kind": "DWord" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "Window", "value": "32 32 32", "kind": "String", "undo": { "action": "set", "value": "255 255 255", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "WindowText", "value": "240 240 240", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "WindowFrame", "value": "60 60 64", "kind": "String", "undo": { "action": "set", "value": "100 100 100", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "Menu", "value": "37 37 40", "kind": "String", "undo": { "action": "set", "value": "240 240 240", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "MenuBar", "value": "37 37 40", "kind": "String", "undo": { "action": "set", "value": "240 240 240", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "MenuText", "value": "240 240 240", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "MenuHilight", "value": "47 111 208", "kind": "String", "undo": { "action": "set", "value": "0 120 212", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonFace", "value": "45 45 48", "kind": "String", "undo": { "action": "set", "value": "240 240 240", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonText", "value": "240 240 240", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonHilight", "value": "70 70 74", "kind": "String", "undo": { "action": "set", "value": "255 255 255", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonLight", "value": "55 55 58", "kind": "String", "undo": { "action": "set", "value": "227 227 227", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonShadow", "value": "18 18 20", "kind": "String", "undo": { "action": "set", "value": "160 160 160", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonDkShadow", "value": "8 8 10", "kind": "String", "undo": { "action": "set", "value": "105 105 105", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ButtonAlternateFace", "value": "45 45 48", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "Scrollbar", "value": "55 55 58", "kind": "String", "undo": { "action": "set", "value": "200 200 200", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "GrayText", "value": "150 150 155", "kind": "String", "undo": { "action": "set", "value": "109 109 109", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "InfoWindow", "value": "32 32 32", "kind": "String", "undo": { "action": "set", "value": "255 255 225", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "InfoText", "value": "240 240 240", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ActiveBorder", "value": "60 60 64", "kind": "String", "undo": { "action": "set", "value": "180 180 180", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "InactiveBorder", "value": "45 45 48", "kind": "String", "undo": { "action": "set", "value": "244 247 252", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "AppWorkspace", "value": "24 24 26", "kind": "String", "undo": { "action": "set", "value": "171 171 171", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "ActiveTitle", "value": "32 32 34", "kind": "String", "undo": { "action": "set", "value": "153 180 209", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "InactiveTitle", "value": "40 40 44", "kind": "String", "undo": { "action": "set", "value": "191 205 219", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "TitleText", "value": "255 255 255", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "InactiveTitleText", "value": "200 200 205", "kind": "String", "undo": { "action": "set", "value": "0 0 0", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "GradientActiveTitle", "value": "32 32 34", "kind": "String", "undo": { "action": "set", "value": "185 209 234", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "GradientInactiveTitle", "value": "40 40 44", "kind": "String", "undo": { "action": "set", "value": "215 228 242", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "Hilight", "value": "47 111 208", "kind": "String", "undo": { "action": "set", "value": "0 120 212", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "HilightText", "value": "255 255 255", "kind": "String", "undo": { "action": "set", "value": "255 255 255", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Colors", "valueName": "HotTrackingColor", "value": "59 127 224", "kind": "String", "undo": { "action": "set", "value": "0 102 204", "kind": "String" } }
+      ],
+      "description": "Tema oscuro para aplicaciones, sistema, Explorer, barra de tareas, Start y dialogos clasicos. Reinicia Explorer; las ventanas con controles con tema propio (inicio del Panel de control, MMC, Editor del Registro) pueden seguir en blanco."
+    },
+    {
+      "id": "fileextensions",
+      "name": "Extensiones de archivo - Mostrar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "valueName": "HideFileExt",
+      "value": 0,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 1, "kind": "DWord" },
+      "description": "Muestra las extensiones de archivo en el Explorador."
+    },
+    {
+      "id": "hiddenfiles",
+      "name": "Archivos ocultos - Mostrar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "valueName": "Hidden",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 2, "kind": "DWord" },
+      "description": "Muestra archivos y carpetas ocultos."
+    },
+    {
+      "id": "taskbarcenter",
+      "name": "Iconos centrados en la barra de tareas - Activar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "valueName": "TaskbarAl",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 0, "kind": "DWord" },
+      "description": "Centra los iconos de la barra de tareas (Windows 11)."
+    },
+    {
+      "id": "gamemode",
+      "name": "Modo juego - Activar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\GameBar", "valueName": "AutoGameModeEnabled", "value": 1, "kind": "DWord", "undo": { "action": "set", "value": 0, "kind": "DWord" } },
+        { "path": "HKCU:\\Software\\Microsoft\\GameBar", "valueName": "AllowAutoGameMode", "value": 1, "kind": "DWord", "undo": { "action": "set", "value": 0, "kind": "DWord" } }
+      ],
+      "description": "Activa el modo juego de Windows."
+    },
+    {
+      "id": "endtask",
+      "name": "Finalizar tarea con clic derecho - Activar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "valueName": "TaskbarEndTask",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "set", "value": 0, "kind": "DWord" },
+      "description": "Muestra 'Finalizar tarea' en el menu contextual de la barra de tareas."
+    },
+    {
+      "id": "mouseacceleration",
+      "name": "Aceleracion del raton - Desactivar",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseSpeed", "value": "0", "kind": "String", "undo": { "action": "set", "value": "1", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold1", "value": "0", "kind": "String", "undo": { "action": "set", "value": "6", "kind": "String" } },
+        { "path": "HKCU:\\Control Panel\\Mouse", "valueName": "MouseThreshold2", "value": "0", "kind": "String", "undo": { "action": "set", "value": "10", "kind": "String" } }
+      ],
+      "description": "Desactiva la aceleracion del raton. Requiere cerrar sesion."
+    },
+    {
+      "id": "visualeffects",
+      "name": "Efectos visuales - Mejor rendimiento",
+      "type": "registry",
+      "category": "Interfaz",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+      "valueName": "VisualFXSetting",
+      "value": 2,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Ajusta Windows para mejor rendimiento. Requiere cerrar sesion."
+    },
+    {
+      "id": "longpaths",
+      "name": "Rutas largas - Activar",
+      "type": "registry",
+      "category": "Avanzados",
+      "enabled": false,
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+      "valueName": "LongPathsEnabled",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Permite rutas de mas de 260 caracteres. Requiere reiniciar."
+    },
+    {
+      "id": "verboselogon",
+      "name": "Inicio de sesion detallado - Activar",
+      "type": "registry",
+      "category": "Avanzados",
+      "enabled": false,
+      "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+      "valueName": "VerboseStatus",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Muestra mensajes detallados durante el inicio y cierre de sesion."
+    },
+    {
+      "id": "utc",
+      "name": "Reloj en UTC - Activar",
+      "type": "registry",
+      "category": "Avanzados",
+      "enabled": false,
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+      "valueName": "RealTimeIsUniversal",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Trata el reloj del hardware como UTC. Puede desincronizar el reloj en arranque dual."
+    },
+    {
+      "id": "ipv6prefer",
+      "name": "IPv6 - Preferir IPv4",
+      "type": "registry",
+      "category": "Avanzados",
+      "enabled": false,
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+      "valueName": "DisabledComponents",
+      "value": 32,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Prefiere IPv4 sobre IPv6. Requiere reiniciar. No combinar con 'IPv6 - Desactivar'."
+    },
+    {
+      "id": "ipv6disable",
+      "name": "IPv6 - Desactivar",
+      "type": "registry",
+      "category": "Avanzados",
+      "enabled": false,
+      "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+      "valueName": "DisabledComponents",
+      "value": 255,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Desactiva IPv6 por completo. Puede afectar VPN o redes modernas. Requiere reiniciar. No combinar con 'Preferir IPv4'."
+    },
+    {
+      "id": "hibernation",
+      "name": "Hibernacion - Desactivar",
+      "type": "hibernation",
+      "category": "Avanzados",
+      "enabled": false,
+      "action": "disable",
+      "description": "Ejecuta powercfg /hibernate off. Desactiva hibernacion y inicio rapido."
+    },
+    {
+      "id": "diagtrack",
+      "name": "Servicio DiagTrack - Desactivar",
+      "type": "service",
+      "category": "Avanzados",
+      "enabled": false,
+      "serviceName": "DiagTrack",
+      "startupType": "Disabled",
+      "stopService": true,
+      "undoStartupType": "Automatic",
+      "undoStartService": true,
+      "description": "Detiene y desactiva el servicio de telemetria DiagTrack."
+    },
+    {
+      "id": "wersvc",
+      "name": "Informe de errores de Windows - Desactivar",
+      "type": "service",
+      "category": "Avanzados",
+      "enabled": false,
+      "serviceName": "WerSvc",
+      "startupType": "Disabled",
+      "stopService": true,
+      "undoStartupType": "Manual",
+      "undoStartService": true,
+      "description": "Detiene y desactiva el servicio de informes de errores WerSvc."
+    },
+    {
+      "id": "gamebar",
+      "name": "Game Bar y captura en segundo plano - Desactivar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\GameBar", "valueName": "AppCaptureEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\GameBar", "valueName": "AutoGameModeEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\System\\GameConfigStore", "valueName": "GameDVR_Enabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Quita la grabacion y la Game Bar en segundo plano. Ahorra memoria y CPU en equipos modestos."
+    },
+    {
+      "id": "tips",
+      "name": "Consejos y contenido sugerido - Desactivar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valueName": "SoftLandingEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valueName": "SubscribedContent-338389Enabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valueName": "SubscribedContent-310093Enabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valueName": "SubscribedContent-353694Enabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "valueName": "SystemPaneSuggestionsEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Desactiva los consejos de Windows y el contenido sugerido de Configuracion."
+    },
+    {
+      "id": "startrecommendations",
+      "name": "Recomendaciones de Inicio - Desactivar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "Start_IrisRecommendations", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowSyncProviderNotifications", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Start", "valueName": "HideRecommendedSection", "value": 1, "kind": "DWord", "optional": true, "undo": { "action": "remove" } }
+      ],
+      "description": "Quita las recomendaciones y notificaciones del menu Inicio."
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot y Recall - Desactivar (Windows 11)",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "valueName": "TurnOffWindowsCopilot", "value": 1, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "ShowCopilotButton", "value": 0, "kind": "DWord", "optional": true, "undo": { "action": "remove" } }
+      ],
+      "description": "Desactiva Copilot en Windows 11. En Windows 10 no tiene efecto."
+    },
+    {
+      "id": "edgeboost",
+      "name": "Edge en segundo plano - Desactivar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Policies\\Microsoft\\Edge", "valueName": "StartupBoostEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Policies\\Microsoft\\Edge", "valueName": "BackgroundModeEnabled", "value": 0, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Evita que Edge se precargue al iniciar y siga en segundo plano. Ahorra RAM en equipos con 4 GB."
+    },
+    {
+      "id": "thumbnails",
+      "name": "Miniaturas y cache de miniaturas - Desactivar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "valueName": "IconsOnly", "value": 1, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "valueName": "DisableThumbnailCache", "value": 1, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Muestra solo iconos y deja de generar la cache de miniaturas: menos disco y memoria en carpetas grandes."
+    },
+    {
+      "id": "storagesense",
+      "name": "Sensor de almacenamiento - Activar",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "values": [
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy", "valueName": "01", "value": 1, "kind": "DWord", "undo": { "action": "remove" } },
+        { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy", "valueName": "2048", "value": 1, "kind": "DWord", "undo": { "action": "remove" } }
+      ],
+      "description": "Activa la limpieza automatica de temporales, util en discos pequenos."
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive - Desactivar sincronizacion",
+      "type": "registry",
+      "category": "Extremo",
+      "enabled": false,
+      "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\OneDrive",
+      "valueName": "DisableFileSyncNGSC",
+      "value": 1,
+      "kind": "DWord",
+      "undo": { "action": "remove" },
+      "description": "Detiene la sincronizacion de OneDrive. No borra archivos; deja de consumir RAM y red en segundo plano."
+    },
+    {
+      "id": "searchindex",
+      "name": "Busqueda indexada - Desactivar (solo SSD)",
+      "type": "service",
+      "category": "Extremo",
+      "enabled": false,
+      "serviceName": "WSearch",
+      "startupType": "Disabled",
+      "stopService": true,
+      "undoStartupType": "Automatic",
+      "undoStartService": true,
+      "description": "Desactiva el servicio de indexacion: ahorra RAM y disco, pero la busqueda del menu Inicio deja de encontrar archivos. En disco mecanico suele empeorar la experiencia: no recomendado."
+    },
+    {
+      "id": "sysmain",
+      "name": "SysMain (Superfetch) - Desactivar (solo SSD)",
+      "type": "service",
+      "category": "Extremo",
+      "enabled": false,
+      "serviceName": "SysMain",
+      "startupType": "Disabled",
+      "stopService": true,
+      "undoStartupType": "Automatic",
+      "undoStartService": true,
+      "description": "Desactiva la precarga de aplicaciones. Ahorra RAM en SSD; en disco mecanico empeora los tiempos de arranque: no recomendado."
+    }
+  ]
+}

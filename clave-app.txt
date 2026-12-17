@@ -1,0 +1,89 @@
+
+
+GUÍA DE CONFIGURACIÓN DE GMAIL, SMTP Y DNS DE GOOGLE
+1. Crear una contraseña de aplicación de Gmail= xxxx xxxx xxxx xxxx -- que sea valida
+
+Para conectar Gmail con aplicaciones externas, puedes crear una contraseña de aplicación.
+
+Pasos:
+
+Entrar en https://myaccount.google.com/security
+Activar la verificación en dos pasos.
+Entrar en https://myaccount.google.com/apppasswords
+Escribir un nombre para identificar la aplicación.
+Pulsar CREAR.
+Google generará una contraseña de aplicación de 16 caracteres.
+Copiarla y guardarla de forma segura.
+
+IMPORTANTE: La contraseña de aplicación sustituye a la contraseña habitual de Gmail cuando configuras determinados programas externos.
+
+La opción puede no estar disponible en cuentas con determinadas restricciones de seguridad.
+
+2. Configuración SMTP de Gmail
+
+Estos son los parámetros para enviar correos utilizando los servidores de Google.
+
+Servidor SMTP: smtp.gmail.com
+
+Puerto recomendado: 587
+
+Seguridad: STARTTLS
+
+Autenticación: Activada (SÍ)
+
+Usuario: Tu dirección completa de Gmail.
+
+Contraseña: Tu contraseña de aplicación de 16 caracteres.
+
+Configuración alternativa
+
+Servidor SMTP: smtp.gmail.com
+
+Puerto: 465
+
+Seguridad: SSL/TLS
+
+Autenticación: Activada.
+
+3. Configuración DNS público de Google
+
+Google ofrece dos servidores DNS públicos:
+
+DNS primario: 8.8.8.8
+
+DNS secundario: 8.8.4.4
+
+Estos servidores permiten resolver nombres de dominio en direcciones IP.
+
+Página oficial: https://dns.google/
+
+IMPORTANTE: Los DNS 8.8.8.8 y 8.8.4.4 son servidores DNS públicos. No son los registros MX de Gmail.
+
+4. Resumen de configuración SMTP
+Parámetro	Configuración
+Servidor	smtp.gmail.com
+Puerto principal	587
+Seguridad	STARTTLS
+Puerto alternativo	465
+Seguridad alternativa	SSL/TLS
+Usuario	Correo completo de Gmail
+Contraseña	Clave de aplicación
+Autenticación	Sí
+5. Enlaces importantes de Google
+
+Seguridad de Google: https://myaccount.google.com/security
+
+Contraseñas de aplicaciones: https://myaccount.google.com/apppasswords
+
+Google Public DNS: https://dns.google/
+
+Ayuda oficial de Gmail: https://support.google.com/mail/
+
+6. Recomendaciones de seguridad
+No compartas tu contraseña de aplicación.
+No utilices tu contraseña normal de Gmail para SMTP.
+Guarda las claves en un lugar seguro.
+Si una contraseña de aplicación queda expuesta, revócala y genera otra.
+Utiliza STARTTLS en el puerto 587 o SSL/TLS en el puerto 465.
+
+FIN DE LA GUÍA

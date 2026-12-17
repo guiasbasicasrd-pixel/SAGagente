@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  validate:
+    name: Validar (${{ matrix.shell }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [ powershell, pwsh ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar Pester y PSScriptAnalyzer
+        shell: ${{ matrix.shell }}
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.0.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Validar sintaxis de todos los .ps1
+        shell: ${{ matrix.shell }}
+        run: .\tools\Test-Syntax.ps1
+
+      - name: PSScriptAnalyzer (solo errores)
+        shell: ${{ matrix.shell }}
+        run: |
+          $settings = Join-Path $PWD 'PSScriptAnalyzerSettings.psd1'
+          $results = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings $settings | Where-Object { $_.Severity -eq 'Error' })
+          if ($results.Count -gt 0) {
+            $results | Format-Table RuleName, ScriptName, Line, Message -AutoSize | Out-String | Write-Host
+            exit 1
+          }
+          Write-Host 'PSScriptAnalyzer OK (sin errores).'
+
+      - name: Validar config.json contra el esquema y el contrato
+        shell: ${{ matrix.shell }}
+        run: .\tools\Test-ConfigSchema.ps1
+
+      - name: Pruebas unitarias e integracion
+        shell: ${{ matrix.shell }}
+        run: |
+          Import-Module Pester -MinimumVersion 5.0.0 -Force
+          $result = Invoke-Pester -Path .\tests -PassThru -CI
+          if ($result.FailedCount -gt 0) { exit 1 }

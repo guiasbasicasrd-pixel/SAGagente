@@ -1,0 +1,24 @@
+# Registros y artefactos locales
+*.log
+*.tmp
+bin/
+obj/
+.vs/
+dist/
+
+# Secretos y certificados
+*.pfx
+*.pfx.txt
+*.cer
+*.key
+
+# Artefactos de release (se adjuntan al release, no al repositorio)
+*.zip
+SHA256SUMS.txt
+ElvisLab.exe
+ElvisLab.exe.config
+
+# Pruebas y herramientas
+TestResults/
+coverage.xml
+Resources/DevIcons/missing-icons.json
