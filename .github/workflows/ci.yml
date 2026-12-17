@@ -14,23 +14,26 @@ jobs:
       matrix:
         shell: [ powershell, pwsh ]
 
+    # El contexto matrix no se admite en el shell: de cada paso;
+    # a nivel de job (defaults.run.shell) si esta permitido.
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Instalar Pester y PSScriptAnalyzer
-        shell: ${{ matrix.shell }}
         run: |
           Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
           Install-Module Pester -MinimumVersion 5.0.0 -Force -SkipPublisherCheck -Scope CurrentUser
           Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
 
       - name: Validar sintaxis de todos los .ps1
-        shell: ${{ matrix.shell }}
         run: .\tools\Test-Syntax.ps1
 
       - name: PSScriptAnalyzer (solo errores)
-        shell: ${{ matrix.shell }}
         run: |
           $settings = Join-Path $PWD 'PSScriptAnalyzerSettings.psd1'
           $results = @(Invoke-ScriptAnalyzer -Path . -Recurse -Settings $settings | Where-Object { $_.Severity -eq 'Error' })
@@ -41,11 +44,9 @@ jobs:
           Write-Host 'PSScriptAnalyzer OK (sin errores).'
 
       - name: Validar config.json contra el esquema y el contrato
-        shell: ${{ matrix.shell }}
         run: .\tools\Test-ConfigSchema.ps1
 
       - name: Pruebas unitarias e integracion
-        shell: ${{ matrix.shell }}
         run: |
           Import-Module Pester -MinimumVersion 5.0.0 -Force
           $result = Invoke-Pester -Path .\tests -PassThru -CI
