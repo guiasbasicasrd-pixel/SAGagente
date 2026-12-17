@@ -10,7 +10,7 @@
 # ============================================================================
 [CmdletBinding()]
 param(
-    [string]$PackageUrl = $(if ($env:ELVISLAB_PACKAGE_URL) { $env:ELVISLAB_PACKAGE_URL } else { 'https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip' }),
+    [string]$PackageUrl = '',
     [string]$DataDir = "$env:LOCALAPPDATA\ElvisLab",
     [switch]$ResetConfig,
     [switch]$Headless,
@@ -43,6 +43,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+# RS-03: release oficial y SHA256 del asset ElvisLab.zip que publica ese release.
+# Al publicar un release nuevo hay que actualizar $pinnedReleaseSha256 (ver README).
+$pinnedReleaseUrl = 'https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip'
+$pinnedReleaseSha256 = '15F0C14E5D18BB762734B3367551B374A02870CBD12372E5F347FB6F7B2B4063'
+if (-not $PackageUrl) {
+    $PackageUrl = if ($env:ELVISLAB_PACKAGE_URL) { $env:ELVISLAB_PACKAGE_URL } else { $pinnedReleaseUrl }
+}
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -81,18 +89,26 @@ try {
     if ($PackageSha256) { Write-Host ("ElvisLab: SHA256 esperado: {0}" -f $PackageSha256) -ForegroundColor Gray }
 
     $fromRemote = ($PackageUrl -match '^https://')
+    $downloadUrl = $PackageUrl
+    $expectedHash = $PackageSha256
     if ($fromRemote) {
         try {
-            Invoke-WebRequest -Uri $PackageUrl -OutFile $zipPath -UseBasicParsing
+            Invoke-WebRequest -Uri $downloadUrl -OutFile $zipPath -UseBasicParsing
         } catch {
             if ($PackageUrl -match '^https://github\.com/guiasbasicasrd-pixel/SAGagente/releases/' -and $AllowMasterFallback) {
                 # RS-03: el fallback a main deja de ser silencioso.
                 $archiveUrl = 'https://github.com/guiasbasicasrd-pixel/SAGagente/archive/refs/heads/main.zip'
                 Write-Host 'ElvisLab: no hay release disponible; usando la rama main (-AllowMasterFallback).' -ForegroundColor Yellow
+                $downloadUrl = $archiveUrl
                 Invoke-WebRequest -Uri $archiveUrl -OutFile $zipPath -UseBasicParsing
             } else {
                 throw
             }
+        }
+        # El release oficial se verifica contra el hash fijado en este script;
+        # cualquier otra URL remota exige -PackageSha256 o -AllowUnverifiedPackage.
+        if (-not $expectedHash -and $downloadUrl -eq $pinnedReleaseUrl) {
+            $expectedHash = $pinnedReleaseSha256
         }
     } elseif ($PackageUrl -match '^http://') {
         throw 'ElvisLab: la URL del paquete debe usar HTTPS.'
@@ -104,9 +120,9 @@ try {
     if ($fromRemote) {
         $actualHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash
         Write-Host ("ElvisLab: SHA256 obtenido: {0}" -f $actualHash) -ForegroundColor Gray
-        if ($PackageSha256) {
-            if ($actualHash -ne $PackageSha256.Trim().ToUpperInvariant()) {
-                throw ("ElvisLab: el paquete no coincide con el hash esperado. Esperado {0}; obtenido {1}." -f $PackageSha256, $actualHash)
+        if ($expectedHash) {
+            if ($actualHash -ne $expectedHash.Trim().ToUpperInvariant()) {
+                throw ("ElvisLab: el paquete no coincide con el hash esperado. Esperado {0}; obtenido {1}." -f $expectedHash, $actualHash)
             }
             Write-Host 'ElvisLab: integridad del paquete verificada.' -ForegroundColor Green
         } elseif (-not $AllowUnverifiedPackage) {

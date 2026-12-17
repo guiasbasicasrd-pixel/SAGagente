@@ -386,9 +386,10 @@ Repositorio publicado: **https://github.com/guiasbasicasrd-pixel/SAGagente** (ra
 WinUtil es un único script; ElvisLab usa módulos y `config.json`. Para tener el mismo flujo de un solo
 comando se usa un **bootstrap**: descarga un ZIP, lo instala en `%LOCALAPPDATA%\ElvisLab` y ejecuta la app.
 
-### Uso directo (release o main)
+### Uso directo (release oficial)
 
-El bootstrap intenta primero el release `ElvisLab.zip`; si no existe, descarga la rama `main` automáticamente.
+El bootstrap descarga el asset `ElvisLab.zip` del último release publicado y verifica su integridad
+contra el SHA256 fijado en `web\Install-ElvisLab.ps1` (control RS-03) antes de extraerlo.
 
 **GUI:**
 ```powershell
@@ -406,16 +407,32 @@ irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/In
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1))) -SelfTest
 ```
 
-**Usando otro ZIP o un release:**
+**Usando otro ZIP remoto, otro release o la rama `main`:**
+
+Los paquetes remotos distintos del release oficial exigen `-PackageSha256 <hash>` (o la variable
+`ELVISLAB_PACKAGE_SHA256`) para verificar la integridad; si confías en el origen puedes usar
+`-AllowUnverifiedPackage`. Para caer a la rama `main` cuando no haya release hay que indicar
+`-AllowMasterFallback` (y `-AllowUnverifiedPackage`, porque el ZIP de `main` cambia con cada push):
+
 ```powershell
+# Otro ZIP remoto con hash verificado
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1))) `
-  -PackageUrl 'https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip'
+  -PackageUrl 'https://.../ElvisLab.zip' -PackageSha256 'ABC123...'
+
+# ZIP remoto sin verificar (solo si confías en el origen)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1))) `
+  -PackageUrl 'https://.../ElvisLab.zip' -AllowUnverifiedPackage
+
+# Sin release: usar la rama main
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/guiasbasicasrd-pixel/SAGagente/main/web/Install-ElvisLab.ps1))) `
+  -AllowMasterFallback -AllowUnverifiedPackage
 ```
 
-### Release opcional (recomendado para estabilidad)
+### Publicar un release
 
-El bootstrap usa por defecto `https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip`
-y cae a `main` si el release no existe. Si quieres una versión fija:
+El bootstrap usa por defecto `https://github.com/guiasbasicasrd-pixel/SAGagente/releases/latest/download/ElvisLab.zip`.
+Si ese release no existe, la descarga falla con 404 (no hay fallback silencioso a `main`: eso requiere
+`-AllowMasterFallback`). Pasos para publicar:
 
 1. Genera el paquete:
    ```powershell
@@ -423,19 +440,30 @@ y cae a `main` si el release no existe. Si quieres una versión fija:
    ```
    Crea `dist\ElvisLab.zip` y `dist\ElvisLab-portable.zip`.
 
-2. Sube `dist\ElvisLab.zip` a un release público como asset llamado `ElvisLab.zip`.
-   Con ese nombre, el bootstrap lo usará automáticamente.
-
-3. Para usar otro ZIP o una URL distinta, pasa `-PackageUrl` o define:
+2. Calcula el SHA256 de `dist\ElvisLab.zip`:
    ```powershell
-   $env:ELVISLAB_PACKAGE_URL = 'https://.../ElvisLab.zip'
+   (Get-FileHash .\dist\ElvisLab.zip -Algorithm SHA256).Hash
    ```
 
-4. Si cambias de repositorio, actualiza `$PackageUrl` en `web\Install-ElvisLab.ps1`.
+3. Actualiza `$pinnedReleaseSha256` en `web\Install-ElvisLab.ps1` con ese hash (en mayúsculas) y haz
+   commit/push. El bootstrap verifica el ZIP contra ese valor.
+
+4. Crea un release público (tag con la versión de `config.json`, p. ej. `v1.9.0`) y sube como assets:
+   - `ElvisLab.zip` (con ese nombre exacto; es el que usa el bootstrap)
+   - `ElvisLab-portable.zip`
+   - `SHA256SUMS.txt` con el hash de cada artefacto
+
+5. Si cambias de repositorio, actualiza también `$pinnedReleaseUrl` en `web\Install-ElvisLab.ps1`.
+
+Para usar otra URL sin tocar el script, define:
+```powershell
+$env:ELVISLAB_PACKAGE_URL = 'https://.../ElvisLab.zip'
+$env:ELVISLAB_PACKAGE_SHA256 = 'ABC123...'
+```
 
 ### Qué hace el bootstrap
 
-- Descarga el ZIP del release o de la rama `main`.
+- Descarga el ZIP del release oficial (o de la URL/ruta indicada) y verifica su SHA256 antes de extraer.
 - Crea una versión en `%LOCALAPPDATA%\ElvisLab\app-<fecha>-<id>`.
 - Conserva tu configuración en `%LOCALAPPDATA%\ElvisLab\config.json`.
 - Desbloquea los archivos descargados.
@@ -447,7 +475,10 @@ y cae a `main` si el release no existe. Si quieres una versión fija:
 
 | Parámetro | Descripción |
 | --- | --- |
-| `-PackageUrl` | URL o ruta local del ZIP. Por defecto, el release; si no existe, `main`. |
+| `-PackageUrl` | URL o ruta local del ZIP. Por defecto, el release oficial. |
+| `-PackageSha256` | SHA256 esperado del paquete remoto (o variable `ELVISLAB_PACKAGE_SHA256`). El release oficial ya lleva el hash fijado en el script. |
+| `-AllowUnverifiedPackage` | Acepta un paquete remoto sin hash (solo si confías en el origen). |
+| `-AllowMasterFallback` | Si falla la descarga del release, usa el ZIP de la rama `main`. |
 | `-DataDir` | Carpeta de datos. Por defecto `%LOCALAPPDATA%\ElvisLab`. |
 | `-ResetConfig` | Reemplaza la config central por la del paquete. |
 | `-Headless` | Ejecuta sin interfaz. |
@@ -471,7 +502,7 @@ y cae a `main` si el release no existe. Si quieres una versión fija:
 ### Seguridad y notas
 
 - `irm ... | iex` ejecuta código remoto. Usa la URL de tu repositorio y no ejecutes URLs de terceros.
-- La rama `main` cambia con cada push. Para producción, crea un release y fija esa URL.
+- La rama `main` cambia con cada push. Para producción, usa el release oficial (el bootstrap verifica su SHA256 fijado en el script).
 - El repositorio debe ser público para que raw, archive y release funcionen sin autenticación.
 - La GUI y las instalaciones requieren Administrador; en sesiones remotas usa una sesión elevada o una tarea programada.
 - Cierra la app antes de actualizar; si un archivo está en uso, la actualización puede fallar.
