@@ -49,6 +49,7 @@ public class ElvisCardsView : ScrollableControl
     private Font detailFont;
     private Font headerFont;
     private Font badgeFont;
+    private float layoutScale = 1f;
 
     public event EventHandler SelectionChanged;
 
@@ -203,10 +204,13 @@ public class ElvisCardsView : ScrollableControl
         float scale = 1f;
         try { using (Graphics graphics = CreateGraphics()) { scale = graphics.DpiX / 96f; } } catch { }
         if (scale <= 0f || float.IsNaN(scale)) { scale = 1f; }
+        layoutScale = scale;
 
         int pad = (int)Math.Round(18 * scale);
-        int cardW = (int)Math.Round(180 * scale);
-        int cardH = (int)Math.Round(50 * scale);
+        // Tarjetas mas anchas y con espacio para dos lineas de titulo: los
+        // nombres largos (por ejemplo drivers de impresora) ya no se cortan.
+        int cardW = (int)Math.Round(306 * scale);
+        int cardH = (int)Math.Round(72 * scale);
         int gap = (int)Math.Round(10 * scale);
         int headerH = (int)Math.Round(34 * scale);
         int headerRectH = (int)Math.Round(28 * scale);
@@ -353,7 +357,7 @@ public class ElvisCardsView : ScrollableControl
     private void DrawCard(Graphics g, ElvisProgram program, Rectangle rect)
     {
         bool hover = string.Equals(hoverCard, program.Id, StringComparison.OrdinalIgnoreCase);
-        float scale = rect.Height / 50f;
+        float scale = layoutScale;
         if (scale <= 0f || float.IsNaN(scale)) { scale = 1f; }
 
         Color background = hover ? Color.FromArgb(53, 55, 60) : Color.FromArgb(43, 45, 49);
@@ -404,16 +408,16 @@ public class ElvisCardsView : ScrollableControl
 
         Rectangle titleRect = new Rectangle(
             textX,
-            rect.Y + (int)Math.Round(5 * scale),
+            rect.Y + (int)Math.Round(4 * scale),
             textRight - textX,
-            (int)Math.Round(22 * scale));
+            (int)Math.Round(40 * scale));
         TextRenderer.DrawText(
             g,
             program.Name,
             titleFont,
             titleRect,
             Color.FromArgb(227, 229, 232),
-            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+            TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
 
         string status = program.Status;
         if (string.IsNullOrEmpty(status)) { status = program.Installed ? "Instalado" : "No instalado"; }
@@ -427,7 +431,7 @@ public class ElvisCardsView : ScrollableControl
 
         Rectangle detailRect = new Rectangle(
             textX,
-            rect.Y + (int)Math.Round(27 * scale),
+            rect.Y + (int)Math.Round(47 * scale),
             textRight - textX,
             (int)Math.Round(18 * scale));
         TextRenderer.DrawText(
