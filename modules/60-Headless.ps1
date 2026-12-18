@@ -372,6 +372,15 @@ function Invoke-UpgradeMain {
         $script:Progress.status = "Actualizando $($file.name)..."
         Set-ProgressItem -Id $file.id -Status 'upgrading' -Message ''
 
+        if (-not $file.wingetId) {
+            $skipped++
+            Set-ProgressItem -Id $file.id -Status 'skipped' -Message 'Sin wingetId'
+            Write-LogLine "Se omite $($file.name): no tiene wingetId configurado." 'WARN'
+            $script:Progress.percent = [int](100 * $index / [Math]::Max(1, $selectedFiles.Count))
+            Write-ProgressState
+            continue
+        }
+
         try {
             $result = Invoke-WingetUpgradeFile -File $file
             switch ($result) {
@@ -389,6 +398,11 @@ function Invoke-UpgradeMain {
                     $skipped++
                     Set-ProgressItem -Id $file.id -Status 'skipped' -Message 'No instalado'
                     Write-LogLine "Se omite $($file.name): winget no lo tiene instalado." 'WARN'
+                }
+                'unsupported' {
+                    $skipped++
+                    Set-ProgressItem -Id $file.id -Status 'skipped' -Message 'Requiere reinstalacion'
+                    Write-LogLine "Se omite $($file.name): winget no puede actualizarlo porque la tecnologia de instalacion cambio; desinstala e instala de nuevo." 'WARN'
                 }
             }
         } catch {

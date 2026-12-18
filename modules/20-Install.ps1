@@ -297,6 +297,7 @@ function Get-WingetErrorHint {
         '0x8A150065' = 'Fallo la instalacion de varios paquetes.'
         '0x8A150066' = 'Fallo la desinstalacion de varios paquetes.'
         '0x8A150086' = 'El instalador descargado esta vacio.'
+        '0x8A15008E' = 'Hay una version mas reciente, pero la tecnologia de instalacion es distinta; desinstala el paquete e instala la version mas reciente.'
         '0x8A150101' = 'El paquete esta en uso; cierralo y reintenta.'
         '0x8A150103' = 'Un archivo del paquete esta en uso; cierra la aplicacion y reintenta.'
         '0x8A150104' = 'Falta una dependencia del paquete.'
@@ -547,6 +548,7 @@ function Invoke-WingetUpgradeFile {
     if ($result.ExitCode -eq 0) { return 'updated' }
     if ($result.ExitCode -eq -1978335189) { return 'uptodate' }
     if ($result.ExitCode -eq -1978335212) { return 'skipped' }
+    if ($result.ExitCode -eq -1978335090) { return 'unsupported' }
 
     throw (Get-WingetFailureMessage -Result $result)
 }

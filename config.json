@@ -809,6 +809,27 @@
       "successExitCodes": [ 0, 3010, 1641 ],
       "installedPath": "",
       "alternatePaths": []
+    },
+    {
+      "id": "deepseek-harness",
+      "name": "DeepSeek Harness",
+      "wingetId": "DeepSeek.DeepSeekHarnessDesktop",
+      "category": "Desarrollo",
+      "badgeText": "DS",
+      "badgeColor": "#4D6BFE",
+      "icon": "",
+      "source": "https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe",
+      "destination": "deepseek-harness-0.3.0-rc.4-win-x64.exe",
+      "sha256": "3FECF421897DF50603E2A559CA900212B5274D629AB2621DBA8C64478A5D2E0F",
+      "publisher": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd.",
+      "installArgs": "/S",
+      "installTimeoutSec": 1200,
+      "downloadTimeoutSec": 1800,
+      "successExitCodes": [ 0, 3010, 1641 ],
+      "installedPath": "%LOCALAPPDATA%\\Programs\\DeepSeek Harness\\DeepSeek Harness.exe",
+      "alternatePaths": [
+        "%ProgramFiles%\\DeepSeek Harness\\DeepSeek Harness.exe"
+      ]
     }
   ],
   "shortcuts": [
